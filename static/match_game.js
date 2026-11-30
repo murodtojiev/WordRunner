@@ -39,7 +39,7 @@
   // Next level button
   if (nextLevelBtn) {
     nextLevelBtn.addEventListener('click', () => {
-      if (currentLevel < 5) {
+      if (currentLevel < 13) {
         currentLevel++;
         levelsRow.querySelectorAll('.match-level-btn').forEach(b => b.classList.remove('active'));
         const nextBtn = levelsRow.querySelector(`[data-level="${currentLevel}"]`);
@@ -192,7 +192,7 @@
       body: JSON.stringify({ score: score })
     }).catch(console.error);
 
-    if (currentLevel >= 5) {
+    if (currentLevel >= 13) {
       nextLevelBtn.textContent = 'O\'yinlarga qaytish';
     } else {
       nextLevelBtn.textContent = 'Keyingi bosqich \u2192';

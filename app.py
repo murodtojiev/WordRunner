@@ -973,11 +973,11 @@ def match_game_page():
 @login_required
 def get_vocab():
     level = request.args.get('level', 1, type=int)
-    level = max(1, min(level, 5))
+    level = max(1, min(level, 13))
     try:
         conn, engine = get_db()
         cur = db_execute(conn, engine,
-            'SELECT id, uz_word, en_translation FROM vocab WHERE level = ? ORDER BY RANDOM() LIMIT 4',
+            'SELECT id, uz_word, en_translation FROM vocab WHERE level = ? ORDER BY RANDOM() LIMIT 10',
             (level,)
         )
         rows = cur.fetchall()
