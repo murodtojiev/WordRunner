@@ -757,6 +757,195 @@ seed_questions()
 tag_question_difficulty()
 
 
+def seed_vocab_unit10():
+    """Seeds UNIT 10 vocabulary (130 words) into levels 6–13."""
+    conn, engine = get_db()
+    cur = db_execute(conn, engine, "SELECT 1 FROM meta WHERE key = 'vocab_unit10_seeded'")
+    if cur.fetchone() is not None:
+        conn.close()
+        return
+
+    words = [
+        # ============================================================
+        # Level 6 — UNIT 10 so'zlari (1-16)
+        # ============================================================
+        ("qiynoq", "torture", 6),
+        ("unutilmas", "memorable", 6),
+        ("balki, ehtimol", "perhaps", 6),
+        ("isbot", "alibi", 6),
+        ("rad etmoq", "refuse", 6),
+        ("taniqli, mashhur", "prominent", 6),
+        ("yaqinlashmoq", "approach", 6),
+        ("alohida, ayniqsa", "particularly", 6),
+        ("o'xshamoq", "look like", 6),
+        ("masxara qilmoq", "make fun of", 6),
+        ("qayta-qayta", "over and over again", 6),
+        ("shaxs, kimlik", "identity", 6),
+        ("jurnal", "magazine", 6),
+        ("ozod qilmoq", "release", 6),
+        ("olib ketmoq", "pick up", 6),
+        ("dalil, isbot", "evidence", 6),
+
+        # ============================================================
+        # Level 7 — UNIT 10 so'zlari (17-32)
+        # ============================================================
+        ("omon qolgan", "survivor", 7),
+        ("idol, but", "idol", 7),
+        ("oldindan", "in advance", 7),
+        ("vahima solmoq", "terrorize", 7),
+        ("chertmoq, kran", "tap", 7),
+        ("ko'chirmoq, o'tkazmoq", "transfer", 7),
+        ("nafaqaga chiqmoq", "retire", 7),
+        ("hujayra, kamera", "cell", 7),
+        ("ataylab, qasddan", "deliberately", 7),
+        ("kasb, ish", "occupation", 7),
+        ("roman", "novel", 7),
+        ("davom etmoq", "go on", 7),
+        ("begunohlik", "innocence", 7),
+        ("jabrlanuvchi, qurbon", "victim", 7),
+        ("sartarosh", "barber", 7),
+        ("advokat, huquqshunos", "lawyer", 7),
+
+        # ============================================================
+        # Level 8 — UNIT 10 so'zlari (33-48)
+        # ============================================================
+        ("na...na...", "neither...nor...", 8),
+        ("javob bermoq", "reply", 8),
+        ("xayrixoh, muxlis", "admirer", 8),
+        ("fuqarolik huquqlari", "civil rights", 8),
+        ("g'azab, jahl", "fury", 8),
+        ("badnom, shum", "infamous", 8),
+        ("namoyon bo'lmoq", "feature", 8),
+        ("unashtirmoq", "get engaged", 8),
+        ("to'rtburchak", "rectangle", 8),
+        ("ehtiros, ishtiyoq", "passion", 8),
+        ("dahshatli", "horrible", 8),
+        ("aylantirmoq", "convert", 8),
+        ("sirli", "mysterious", 8),
+        ("kampaniya, harakat", "campaign", 8),
+        ("dengizchi, matros", "sailor", 8),
+        ("evaziga", "in return", 8),
+
+        # ============================================================
+        # Level 9 — UNIT 10 so'zlari (49-64)
+        # ============================================================
+        ("hajm, tom", "volume", 9),
+        ("qaynaga, uka", "brother-in-law", 9),
+        ("intiqam", "revenge", 9),
+        ("vayron qilmoq", "ruin", 9),
+        ("yaqinlashmoq, yetmoq", "come up to", 9),
+        ("ko'rish kerak bo'lgan", "must-see", 9),
+        ("holat, yuridik ish", "case", 9),
+        ("qabul qilinarli", "acceptable", 9),
+        ("yo'l-yo'l", "striped", 9),
+        ("ko'p, mo'lko'l", "plenty of", 9),
+        ("qochish, dam olish joyi", "getaway", 9),
+        ("gumonlanuvchi", "suspect", 9),
+        ("suratga olish maydonchasida", "on the set", 9),
+        ("moslashgan", "adapted", 9),
+        ("kezmoq, adashmoq", "wander", 9),
+        ("xursandchilik, zavq", "delight", 9),
+
+        # ============================================================
+        # Level 10 — UNIT 10 so'zlari (65-80)
+        # ============================================================
+        ("qulaylik, tasalli", "comfort", 10),
+        ("bo'shliq", "gap", 10),
+        ("omon qolmoq", "survive", 10),
+        ("hayratlanmoq", "admire", 10),
+        ("muxlis", "fan", 10),
+        ("tashvish, xavotir", "anxiety", 10),
+        ("mas'ul bo'lmoq", "be in charge of", 10),
+        ("chekinish, uzoqlashish", "retreat", 10),
+        ("anglamoq", "realise", 10),
+        ("kasal", "ill", 10),
+        ("cho'qintirgan ota", "godfather", 10),
+        ("shafqatsizlik bilan", "brutally", 10),
+        ("qabul qilmoq", "accept", 10),
+        ("ajoyib, zebo", "gorgeous", 10),
+        ("guvoh", "witness", 10),
+        ("kabutar", "dove", 10),
+
+        # ============================================================
+        # Level 11 — UNIT 10 so'zlari (81-96)
+        # ============================================================
+        ("jazolamoq", "punish", 11),
+        ("noqonuniy ravishda", "illegally", 11),
+        ("kvartirani bo'lishmoq", "share a flat", 11),
+        ("ilhomlantirmoq", "inspire", 11),
+        ("ilhom manbai", "muse", 11),
+        ("qolmoq", "remain", 11),
+        ("baxtsiz, omadsiz", "unfortunate", 11),
+        ("prujina", "spring", 11),
+        ("aybdor, gunohkor", "guilty", 11),
+        ("kreslo", "lounge chair", 11),
+        ("nomunosib", "unsuitable", 11),
+        ("juda yoqtirmoq", "adore", 11),
+        ("isbotlamoq", "prove", 11),
+        ("shaxsiy", "personal", 11),
+        ("qiziquvchanlik", "curiosity", 11),
+        ("belgilamoq, ta'riflamoq", "define", 11),
+
+        # ============================================================
+        # Level 12 — UNIT 10 so'zlari (97-112)
+        # ============================================================
+        ("zo'ravon, shiddatli", "violent", 12),
+        ("ta'minlamoq", "provide", 12),
+        ("boy, serob", "wealthy", 12),
+        ("yarashtirmoq", "reconcile", 12),
+        ("marka, tamg'a", "stamp", 12),
+        ("tergov", "investigation", 12),
+        ("tan olish, e'tirof", "recognition", 12),
+        ("xona, kamera", "chamber", 12),
+        ("azizim, sevgilim", "darling", 12),
+        ("o'zo'zidan o'rgangan", "self-taught", 12),
+        ("orol", "isle", 12),
+        ("mos kelmoq", "fit", 12),
+        ("birikma, majmua", "compound", 12),
+        ("mahbus", "prisoner", 12),
+        ("tenglik", "equality", 12),
+        ("mos, munosib", "suitable", 12),
+
+        # ============================================================
+        # Level 13 — UNIT 10 so'zlari (113-130)
+        # ============================================================
+        ("jamoat, ommaviy", "public", 13),
+        ("muhim yutuq", "breakthrough", 13),
+        ("qiziqarli", "fun", 13),
+        ("sadoqat", "loyalty", 13),
+        ("baxtsiz hodisa", "accident", 13),
+        ("juda kulgili", "hilarious", 13),
+        ("ramziy joy", "iconic landmark", 13),
+        ("achinmoq, rahmi kelmoq", "feel sorry for", 13),
+        ("vayron bo'lgan, qayg'uli", "devastating", 13),
+        ("bosh harflar", "initial", 13),
+        ("haqiqiy, asl", "authentic", 13),
+        ("asosida", "based on", 13),
+        ("o'ylamoq, ko'rib chiqmoq", "consider", 13),
+        ("ishonch, hukm", "conviction", 13),
+        ("ishlab chiqarmoq", "manufacture", 13),
+        ("qirollik", "royal", 13),
+        ("tashvish, g'amxo'rlik", "concern", 13),
+        ("taassurot", "impression", 13),
+    ]
+
+    for uz_word, en_translation, level in words:
+        db_execute(
+            conn, engine,
+            "INSERT INTO vocab (uz_word, en_translation, level) VALUES (?, ?, ?)",
+            (uz_word, en_translation, level),
+        )
+    conn.commit()
+    db_execute(conn, engine, "INSERT INTO meta (key, value) VALUES ('vocab_unit10_seeded', '1') ON CONFLICT DO NOTHING")
+    conn.commit()
+    conn.close()
+    print("[seed] UNIT 10 vocabulary seeded: 130 words across levels 6-13.")
+
+
+seed_vocab_unit10()
+
+
+
 @app.route("/api/set-skill", methods=["POST"])
 @login_required
 def set_skill():
